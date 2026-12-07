@@ -1,0 +1,87 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Speedport 7",
+        "description": "Enter the address of your Speedport 7, for example 192.168.2.1.",
+        "data": { "host": "Router address" }
+      },
+      "reconfigure": {
+        "title": "Speedport 7",
+        "description": "Enter the new address of your Speedport 7.",
+        "data": { "host": "Router address" }
+      }
+    },
+    "error": {
+      "cannot_connect": "The router cannot be reached. Check the address.",
+      "unknown": "Unexpected error. See the log for details."
+    },
+    "abort": {
+      "already_configured": "This router is already set up.",
+      "reconfigure_successful": "The address was changed.",
+      "wrong_device": "A different router answers at this address."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling",
+        "description": "Applies to the connection status. Line values are polled every 5 minutes, device data every 15 minutes.",
+        "data": { "update_interval": "Polling interval" }
+      }
+    }
+  },
+  "selector": {
+    "update_interval": {
+      "options": {
+        "30": "Every 30 seconds",
+        "60": "Every 60 seconds",
+        "120": "Every 2 minutes",
+        "300": "Every 5 minutes"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "broadband": { "name": "DSL/fibre" },
+      "internet": { "name": "Internet" },
+      "lan": { "name": "LAN" },
+      "lan_port": { "name": "LAN port {port}" },
+      "phone": { "name": "Telephony" },
+      "pppoe": { "name": "PPPoE session" },
+      "upgrade": { "name": "Firmware upgrade" },
+      "wlan": { "name": "Wi-Fi" }
+    },
+    "sensor": {
+      "attenuation_down": { "name": "Downstream attenuation (raw)" },
+      "attenuation_up": { "name": "Upstream attenuation (raw)" },
+      "bandwidth_down": { "name": "Download bandwidth" },
+      "bandwidth_up": { "name": "Upload bandwidth" },
+      "connection_change": { "name": "Last connection change" },
+      "crc_errors": { "name": "CRC errors" },
+      "dns_primary": { "name": "Primary DNS" },
+      "dns_secondary": { "name": "Secondary DNS" },
+      "fec_errors": { "name": "FEC errors" },
+      "firmware": { "name": "Firmware" },
+      "gateway": { "name": "Gateway" },
+      "ipv6_prefix": { "name": "IPv6 prefix" },
+      "lan_port_speed": { "name": "LAN port {port} speed" },
+      "last_reboot": { "name": "Last restart" },
+      "phone_numbers": { "name": "Registered phone numbers" },
+      "phone_numbers_reachable": { "name": "Reachable phone numbers" },
+      "pop": { "name": "Point of presence" },
+      "power_down": { "name": "Downstream power (raw)" },
+      "power_up": { "name": "Upstream power (raw)" },
+      "pppoe_error": { "name": "PPPoE last error" },
+      "ssid": { "name": "SSID" },
+      "sync_down": { "name": "DSL sync downstream" },
+      "sync_up": { "name": "DSL sync upstream" },
+      "wan_ip": { "name": "WAN IP" },
+      "wan_ipv6": { "name": "WAN IPv6" },
+      "wlan_24_channel": { "name": "Wi-Fi channel 2.4 GHz" },
+      "wlan_24_devices": { "name": "Wi-Fi devices 2.4 GHz" },
+      "wlan_5_channel": { "name": "Wi-Fi channel 5 GHz" },
+      "wlan_5_devices": { "name": "Wi-Fi devices 5 GHz" }
+    }
+  }
+}

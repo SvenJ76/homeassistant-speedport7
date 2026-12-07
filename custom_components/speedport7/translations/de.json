@@ -3,10 +3,13 @@
     "step": {
       "user": {
         "title": "Speedport 7",
-        "description": "Gib die Adresse deines Speedport 7 an, zum Beispiel speedport.ip oder 192.168.3.1.",
-        "data": {
-          "host": "Router-Adresse"
-        }
+        "description": "Gib die Adresse deines Speedport 7 an, zum Beispiel 192.168.2.1.",
+        "data": { "host": "Router-Adresse" }
+      },
+      "reconfigure": {
+        "title": "Speedport 7",
+        "description": "Gib die neue Adresse deines Speedport 7 an.",
+        "data": { "host": "Router-Adresse" }
       }
     },
     "error": {
@@ -14,16 +17,17 @@
       "unknown": "Unerwarteter Fehler. Details stehen im Protokoll."
     },
     "abort": {
-      "already_configured": "Dieser Router ist bereits eingerichtet."
+      "already_configured": "Dieser Router ist bereits eingerichtet.",
+      "reconfigure_successful": "Die Adresse wurde geändert.",
+      "wrong_device": "Unter dieser Adresse antwortet ein anderer Router."
     }
   },
   "options": {
     "step": {
       "init": {
         "title": "Aktualisierung",
-        "data": {
-          "update_interval": "Aktualisierungsintervall"
-        }
+        "description": "Gilt für den Verbindungsstatus. Leitungswerte werden alle 5 Minuten, Gerätedaten alle 15 Minuten abgerufen.",
+        "data": { "update_interval": "Aktualisierungsintervall" }
       }
     }
   },
@@ -39,50 +43,45 @@
   },
   "entity": {
     "binary_sensor": {
-      "wlan": {
-        "name": "WLAN"
-      },
-      "internet": {
-        "name": "Internet"
-      },
-      "broadband": {
-        "name": "DSL/Faser"
-      },
-      "lan": {
-        "name": "LAN"
-      },
-      "phone": {
-        "name": "Telefon"
-      },
-      "failover": {
-        "name": "Ausfallschutz (LTE aktiv)"
-      }
+      "broadband": { "name": "DSL/Faser" },
+      "internet": { "name": "Internet" },
+      "lan": { "name": "LAN" },
+      "lan_port": { "name": "LAN-Port {port}" },
+      "phone": { "name": "Telefonie" },
+      "pppoe": { "name": "PPPoE-Einwahl" },
+      "upgrade": { "name": "Firmware-Update" },
+      "wlan": { "name": "WLAN" }
     },
     "sensor": {
-      "wan_ip": {
-        "name": "WAN-IP"
-      },
-      "ssid": {
-        "name": "SSID"
-      },
-      "last_reboot": {
-        "name": "Letzter Neustart"
-      },
-      "uptime": {
-        "name": "Uptime"
-      },
-      "firmware": {
-        "name": "Firmware"
-      },
-      "wlan_24_devices": {
-        "name": "WLAN-Geräte 2,4 GHz"
-      },
-      "wlan_5_devices": {
-        "name": "WLAN-Geräte 5 GHz"
-      },
-      "last_successful_update": {
-        "name": "Letzter erfolgreicher Abruf"
-      }
+      "attenuation_down": { "name": "Dämpfung Downstream (Rohwert)" },
+      "attenuation_up": { "name": "Dämpfung Upstream (Rohwert)" },
+      "bandwidth_down": { "name": "Bandbreite Download" },
+      "bandwidth_up": { "name": "Bandbreite Upload" },
+      "connection_change": { "name": "Letzte Einwahländerung" },
+      "crc_errors": { "name": "CRC-Fehler" },
+      "dns_primary": { "name": "DNS primär" },
+      "dns_secondary": { "name": "DNS sekundär" },
+      "fec_errors": { "name": "FEC-Fehler" },
+      "firmware": { "name": "Firmware" },
+      "gateway": { "name": "Gateway" },
+      "ipv6_prefix": { "name": "IPv6-Präfix" },
+      "lan_port_speed": { "name": "LAN-Port {port} Tempo" },
+      "last_reboot": { "name": "Letzter Neustart" },
+      "phone_numbers": { "name": "Rufnummern registriert" },
+      "phone_numbers_reachable": { "name": "Rufnummern erreichbar" },
+      "pop": { "name": "Einwahlknoten" },
+      "power_down": { "name": "Pegel Downstream (Rohwert)" },
+      "power_up": { "name": "Pegel Upstream (Rohwert)" },
+      "pppoe_error": { "name": "PPPoE letzter Fehler" },
+      "ssid": { "name": "SSID" },
+      "sync_down": { "name": "DSL-Sync Downstream" },
+      "sync_up": { "name": "DSL-Sync Upstream" },
+      "wan_ip": { "name": "WAN-IP" },
+      "wan_ipv6": { "name": "WAN-IPv6" },
+      "wlan_24_channel": { "name": "WLAN-Kanal 2,4 GHz" },
+      "wlan_24_devices": { "name": "WLAN-Geräte 2,4 GHz" },
+      "wlan_5_channel": { "name": "WLAN-Kanal 5 GHz" },
+      "wlan_5_devices": { "name": "WLAN-Geräte 5 GHz" }
     }
   }
 }

@@ -2,6 +2,7 @@ name: Validate
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:
@@ -11,9 +12,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
-      - run: pip install aiohttp yarl
-      - run: python -m unittest discover -s tests
+          python-version: "3.14"
+      - run: pip install pytest-homeassistant-custom-component
+      - run: python -m pytest
 
   hassfest:
     runs-on: ubuntu-latest
@@ -28,3 +29,5 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
+          # Not needed for a custom repository
+          ignore: brands issues topics
