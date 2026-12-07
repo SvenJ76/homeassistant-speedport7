@@ -1,18 +1,37 @@
 # Changelog
 
-## 0.1.0 - 2026-09-04
+## 0.2.0 - 2026-12-07
+
+### Behoben
+
+- Einrichtung per IP-Adresse: Cookies des Routers werden jetzt auch dann
+  angenommen. Vorher stürzte `getTDGContent` auf dem Router ab.
+- Ein fehlerhafter Endpunkt legt nicht mehr die ganze Integration lahm.
+- WLAN-Status: Der Router liefert einen Boolean statt Text.
 
 ### Hinzugefügt
 
-- Erste öffentliche HACS-Version.
-- Status der lokalen Speedport-7-API: WLAN, Internet, DSL/Faser, LAN,
-  Telefonie, WAN-IP, SSID, letzter Neustart, Uptime, Firmware.
-- Abgeleiteter Sensor `Ausfallschutz (LTE aktiv)`.
-- Konfigurationsablauf mit Router-Adresse und wählbarem Abrufintervall.
-## [0.1.1] - 2026-09-04
+- Neue Endpunkte: PPPoE, DSL-Leitung, Netzwerk, Telefonie, Firmware-Update.
+- DSL-Sync, Bandbreite, CRC-/FEC-Fehler, LAN-Ports 1–4, Rufnummern und mehr.
+- Adresse nachträglich änderbar, Diagnose-Download ohne persönliche Daten,
+  englische Übersetzung.
 
-- Fix: Binary sensors crashed setup because the integration declared a `binary_sensor` platform that did not exist. The six binary sensors now live in their own `binary_sensor.py`, the base entity in `entity.py`.
+### Entfernt
 
-## [0.1.2] - 2026-09-04
+- „Ausfallschutz (LTE aktiv)“, „Uptime“ und „Letzter erfolgreicher Abruf“.
 
-- Fix: `last_reboot` timestamp was naive (missing timezone) and the router reports local wall-clock time. The sensor now attaches HAs configured timezone.
+## 0.1.3 - 2026-09-04
+
+- Sensoren für die Anzahl der WLAN-Geräte.
+
+## 0.1.2 - 2026-09-04
+
+- Fix: Zeitzone beim letzten Neustart.
+
+## 0.1.1 - 2026-09-04
+
+- Fix: Binärsensoren in eigene Plattform ausgelagert.
+
+## 0.1.0 - 2026-09-04
+
+- Erste öffentliche Version.

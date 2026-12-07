@@ -1,45 +1,51 @@
-"""Shared entity helpers for the Speedport 7 integration."""
+"""Shared entity base for the Speedport 7 integration."""
 
 from __future__ import annotations
 
-from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import CONF_HOST
+from typing import Any
+
 from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.helpers.entity import EntityDescription
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
-from .coordinator import Speedport7Coordinator
+from .const import CONF_HOST, DOMAIN, EP_DEVICE
+from .coordinator import Speedport7ConfigEntry, Speedport7Coordinator
 
 
 class Speedport7Entity(CoordinatorEntity[Speedport7Coordinator]):
-    """Base Speedport 7 entity."""
+    """Entity that shows a value of one endpoint."""
 
     _attr_has_entity_name = True
 
-    def __init__(self, coordinator: Speedport7Coordinator, entry: ConfigEntry) -> None:
-        super().__init__(coordinator)
-        device = self.device
+    def __init__(
+        self,
+        entry: Speedport7ConfigEntry,
+        description: EntityDescription,
+        endpoint: str,
+    ) -> None:
+        """Initialize the entity."""
+        super().__init__(entry.runtime_data.for_endpoint(endpoint))
+        self.entity_description = description
+        self._endpoint = endpoint
+        self._attr_unique_id = f"{entry.entry_id}_{description.key}"
+        device = (entry.runtime_data.slow.data or {}).get(EP_DEVICE, {})
         self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, device.get("serialNum") or entry.entry_id)},
+            identifiers={(DOMAIN, entry.unique_id or entry.entry_id)},
             name="Speedport 7",
-            manufacturer="Arcadyan",
-            model=device.get("device_name") or "Speedport 7 Typ A",
+            manufacturer=device.get("vendor") or "Arcadyan",
+            model=device.get("device_name") or "Speedport 7",
+            model_id=device.get("model"),
             sw_version=device.get("swVersion"),
             serial_number=device.get("serialNum"),
             configuration_url=f"http://{entry.data[CONF_HOST]}",
         )
 
     @property
-    def status(self) -> dict:
-        """Current router status payload."""
-        return self.coordinator.data.get("status", {}) if self.coordinator.data else {}
+    def payload(self) -> dict[str, Any]:
+        """Return the current payload of the endpoint."""
+        return (self.coordinator.data or {}).get(self._endpoint, {})
 
     @property
-    def device(self) -> dict:
-        """Current device information payload."""
-        return self.coordinator.data.get("device", {}) if self.coordinator.data else {}
-
-    @property
-    def tdg(self) -> dict:
-        """Current local diagnostic summary payload."""
-        return self.coordinator.data.get("tdg", {}) if self.coordinator.data else {}
+    def available(self) -> bool:
+        """Return whether the endpoint answered the last poll."""
+        return super().available and self._endpoint in (self.coordinator.data or {})
