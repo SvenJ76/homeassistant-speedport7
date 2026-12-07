@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 - 2026-12-07
+
+- Schnellerer Start: Nach dem Laden ist der Verbindungsstatus sofort da,
+  Leitungs- und Gerätedaten folgen im Hintergrund.
+
 ## 0.2.0 - 2026-12-07
 
 ### Behoben

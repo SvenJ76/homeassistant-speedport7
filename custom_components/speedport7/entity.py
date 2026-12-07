@@ -8,7 +8,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import EntityDescription
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import CONF_HOST, DOMAIN, EP_DEVICE
+from .const import CONF_HOST, DOMAIN, EP_STATUS
 from .coordinator import Speedport7ConfigEntry, Speedport7Coordinator
 
 
@@ -28,15 +28,15 @@ class Speedport7Entity(CoordinatorEntity[Speedport7Coordinator]):
         self.entity_description = description
         self._endpoint = endpoint
         self._attr_unique_id = f"{entry.entry_id}_{description.key}"
-        device = (entry.runtime_data.slow.data or {}).get(EP_DEVICE, {})
+        # The firmware version follows later, see __init__.py.
+        status = entry.runtime_data.fast.data.get(EP_STATUS, {})
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.unique_id or entry.entry_id)},
             name="Speedport 7",
-            manufacturer=device.get("vendor") or "Arcadyan",
-            model=device.get("device_name") or "Speedport 7",
-            model_id=device.get("model"),
-            sw_version=device.get("swVersion"),
-            serial_number=device.get("serialNum"),
+            manufacturer="Arcadyan",
+            model=status.get("device_name") or "Speedport 7",
+            model_id=status.get("model_name"),
+            serial_number=entry.unique_id,
             configuration_url=f"http://{entry.data[CONF_HOST]}",
         )
 

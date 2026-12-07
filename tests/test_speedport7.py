@@ -6,6 +6,7 @@ and crashes in getTDGContent when the request carries no cookie.
 
 from __future__ import annotations
 
+import asyncio
 from datetime import UTC, datetime, timedelta
 
 from aiohttp import web
@@ -22,7 +23,7 @@ from homeassistant.config_entries import (
     ConfigEntryState,
 )
 from homeassistant.data_entry_flow import FlowResultType
-from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import device_registry as dr, entity_registry as er
 
 SERIAL = "000A0000000X000000000"
 CRASH = "<html><body>\nTypeError: cannot read property 'length' of undefined<br/>"
@@ -110,9 +111,13 @@ class FakeRouter:
         self.cookie_from = "getRouterStatus"
         self.broken: set[str] = set()
         self.host = ""
+        self.slow = asyncio.Event()
+        self.slow.set()
 
     async def handle(self, request: web.Request) -> web.Response:
         name = request.match_info["name"]
+        if name not in ("getRouterStatus", "getPPPOEInfo"):
+            await self.slow.wait()
         if name in self.broken or (name == "getTDGContent" and not request.cookies):
             resp = web.Response(text=CRASH, content_type="text/html")
         else:
@@ -146,7 +151,7 @@ async def _setup(hass, router) -> MockConfigEntry:
     entry = MockConfigEntry(domain=DOMAIN, unique_id=SERIAL, data={"host": router.host})
     entry.add_to_hass(hass)
     await hass.config_entries.async_setup(entry.entry_id)
-    await hass.async_block_till_done()
+    await hass.async_block_till_done(wait_background_tasks=router.slow.is_set())
     return entry
 
 
@@ -197,6 +202,25 @@ async def test_all_values_by_ip(hass, router, cookie_from) -> None:
     # Disabled by default
     assert _state(hass, entry, "sensor", "gateway") is None
     assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_fast_start(hass, router) -> None:
+    """The status is there before the slow answers; a reload does not hang."""
+    router.slow.clear()
+    entry = await _setup(hass, router)
+    assert entry.state is ConfigEntryState.LOADED
+    assert _state(hass, entry, "binary_sensor", "internet") == "on"
+    assert _state(hass, entry, "sensor", "sync_down") == "unavailable"
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    router.slow.set()
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert _state(hass, entry, "sensor", "sync_down") == "116.799"
+    (device,) = dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)
+    assert device.sw_version == "004.215.100"
+    assert device.model == "Speedport 7 Typ A"
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    (device,) = dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)
+    assert device.sw_version == "004.215.100"
 
 
 async def test_one_broken_endpoint(hass, router) -> None:
